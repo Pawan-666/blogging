@@ -1,6 +1,6 @@
 +++
-title = "Kedarnath-Tunganath-Badrinath"
-date = 2026-05-15
+title = "Kedarnath"
+date = 2026-05-10
 [extra]
 images = [
     { src = "k1.jpg", alt = "Example image 1" },

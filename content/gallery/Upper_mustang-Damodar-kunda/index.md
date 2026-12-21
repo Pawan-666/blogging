@@ -1,6 +1,6 @@
 +++
-title = "Upper mustang biking"
-date = 2025-07-12
+title = "Upper mustang"
+date = 2025-07-14
 [extra]
 images = [
     { src = "up1.jpg", alt = "Example image 1" },

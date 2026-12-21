@@ -38,7 +38,22 @@
       {% endfor %}
     </div>
     {% endif %}
-    
+
+    {% if page.extra.videos %}
+    <div class="video-gallery">
+      {% for video in page.extra.videos %}
+      <figure class="gallery-video">
+        <video controls playsinline preload="none"{% if video.poster %} poster="{{ page.permalink }}{{ video.poster }}"{% endif %}>
+          <source src="{{ page.permalink }}{{ video.src }}" type="video/mp4">
+        </video>
+        {% if video.caption %}
+        <figcaption>{{ video.caption }}</figcaption>
+        {% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+
     <nav class="album-nav">
       <a href="/gallery/" class="back-link">← Back to Gallery</a>
     </nav>

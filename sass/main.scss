@@ -1686,6 +1686,28 @@ body.gallery-album {
   margin: 0 auto 2em;
 }
 
+.video-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5em;
+  max-width: 1200px;
+  margin: 0 auto 2em;
+}
+
+.gallery-video {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #000;
+  }
+}
+
 .gallery-item {
   margin: 0;
   background: var(--bg-color);

@@ -1,6 +1,6 @@
 +++
-title = "Dhoptatan -> Jaljala"
-date = 2026-01-10
+title = "Dhoptatan"
+date = 2026-02-18
 [extra]
 images = [
     { src = "d1.jpg", alt = "Example image 1" },
