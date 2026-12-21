@@ -36,16 +36,16 @@
         {% endif %}
       </figure>
       {% endfor %}
-    </div>
-    {% endif %}
-
-    {% if page.extra.videos %}
-    <div class="video-gallery">
-      {% for video in page.extra.videos %}
-      <figure class="gallery-video">
-        <video controls playsinline preload="none"{% if video.poster %} poster="{{ page.permalink }}{{ video.poster }}"{% endif %}>
-          <source src="{{ page.permalink }}{{ video.src }}" type="video/mp4">
-        </video>
+      {% for video in page.extra.videos | default(value=[]) %}
+      <figure class="gallery-item gallery-video">
+        <a href="{{ page.permalink }}{{ video.src }}" class="gallery-link" data-type="video">
+          {% if video.poster %}
+          <img src="{{ page.permalink }}{{ video.poster }}" alt="{{ video.alt | default(value='Video') }}" loading="lazy">
+          {% else %}
+          <video src="{{ page.permalink }}{{ video.src }}#t=1" preload="metadata" muted playsinline></video>
+          {% endif %}
+          <span class="play-badge" aria-hidden="true">▶</span>
+        </a>
         {% if video.caption %}
         <figcaption>{{ video.caption }}</figcaption>
         {% endif %}
@@ -65,6 +65,7 @@
 <div id="lightbox" class="lightbox">
   <span class="lightbox-close">&times;</span>
   <img class="lightbox-content">
+  <video class="lightbox-content lightbox-video" controls playsinline></video>
   <div class="lightbox-nav">
     <button class="lightbox-prev">❮</button>
     <button class="lightbox-next">❯</button>
@@ -74,37 +75,53 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const lightbox = document.getElementById('lightbox');
-  const lightboxImg = lightbox.querySelector('.lightbox-content');
+  const lightboxImg = lightbox.querySelector('img.lightbox-content');
+  const lightboxVideo = lightbox.querySelector('video.lightbox-content');
   const lightboxClose = lightbox.querySelector('.lightbox-close');
   const lightboxPrev = lightbox.querySelector('.lightbox-prev');
   const lightboxNext = lightbox.querySelector('.lightbox-next');
   const galleryLinks = document.querySelectorAll('.gallery-link');
-  
+
   let currentImageIndex = 0;
-  let images = Array.from(galleryLinks).map(link => link.href);
-  
+  const items = Array.from(galleryLinks).map(link => ({
+    src: link.href,
+    video: link.dataset.type === 'video'
+  }));
+
+  function show(index) {
+    currentImageIndex = (index + items.length) % items.length;
+    const item = items[currentImageIndex];
+    lightboxVideo.pause();
+    if (item.video) {
+      lightboxImg.style.display = 'none';
+      lightboxImg.removeAttribute('src');
+      lightboxVideo.src = item.src;
+      lightboxVideo.style.display = 'block';
+      lightboxVideo.play().catch(() => {});
+    } else {
+      lightboxVideo.style.display = 'none';
+      lightboxVideo.removeAttribute('src');
+      lightboxVideo.load();
+      lightboxImg.src = item.src;
+      lightboxImg.style.display = 'block';
+    }
+  }
+
   function openLightbox(index) {
-    currentImageIndex = index;
-    lightboxImg.src = images[currentImageIndex];
     lightbox.style.display = 'block';
     document.body.style.overflow = 'hidden';
+    show(index);
   }
-  
+
   function closeLightbox() {
+    lightboxVideo.pause();
     lightbox.style.display = 'none';
     document.body.style.overflow = 'auto';
   }
-  
-  function showNext() {
-    currentImageIndex = (currentImageIndex + 1) % images.length;
-    lightboxImg.src = images[currentImageIndex];
-  }
-  
-  function showPrev() {
-    currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
-    lightboxImg.src = images[currentImageIndex];
-  }
-  
+
+  function showNext() { show(currentImageIndex + 1); }
+  function showPrev() { show(currentImageIndex - 1); }
+
   // Event listeners
   galleryLinks.forEach((link, index) => {
     link.addEventListener('click', function(e) {

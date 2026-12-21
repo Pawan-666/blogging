@@ -12,11 +12,13 @@ images = [
     { src = "r9.jpg", alt = "Rara" },
     { src = "r8.jpg", alt = "Rara" },
     { src = "r6.jpg", alt = "Rara" },
+    { src = "r7.jpeg", alt = "Rara" },
     { src = "ra1.jpg", alt = "Rara" },
     { src = "ra2.jpg", alt = "Rara" },
     { src = "ra3.jpg", alt = "Rara" },
     { src = "r5.jpg", alt = "Rara" },
     { src = "r3.jpg", alt = "Rara" },
+    { src = "r10.jpg", alt = "Rara" },
     { src = "r1.jpg", alt = "Rara" },
 ]
 videos = [
