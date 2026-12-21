@@ -1,5 +1,5 @@
 +++
-title = "Dhoptatan"
+title = "Dhorpatan"
 date = 2026-02-18
 [extra]
 images = [
